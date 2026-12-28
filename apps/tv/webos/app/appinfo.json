@@ -1,0 +1,13 @@
+{
+  "id": "pl.krolparkietu.tv",
+  "version": "0.1.0",
+  "vendor": "Król Parkietu",
+  "type": "web",
+  "main": "index.html",
+  "title": "Król Parkietu",
+  "icon": "icon80.png",
+  "largeIcon": "icon130.png",
+  "requiredACG": [],
+  "resolution": "1920x1080",
+  "screenSaverProperties": { "preferredType": 2 }
+}

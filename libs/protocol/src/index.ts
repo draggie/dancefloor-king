@@ -1,0 +1,110 @@
+import { z } from 'zod';
+
+export const CHARACTERS = ['bear', 'fox', 'owl', 'frog', 'cat', 'beaver', 'goose', 'hedgehog'] as const;
+export const COLORS = ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'violet', 'pink'] as const;
+export type CharacterId = (typeof CHARACTERS)[number];
+export type ColorId = (typeof COLORS)[number];
+export type PlayerId = string;
+
+export const MIN_PLAYERS = 2;
+export const MAX_PLAYERS = 8;
+export const NICKNAME_MAX = 12;
+
+/** No vowels, so no accidental words, and nothing that looks alike when read off a TV. */
+export const CODE_ALPHABET = 'BCDFGHJKLMNPRSTWXZ';
+export const CODE_LENGTH = 4;
+
+export const normalizeCode = (raw: string): string =>
+  [...raw.toUpperCase()].filter((c) => CODE_ALPHABET.includes(c)).join('').slice(0, CODE_LENGTH);
+
+const code = z.string().max(16).transform(normalizeCode).refine((c) => c.length === CODE_LENGTH);
+/** A secret made by the client. Reusing it is what makes joining repeatable and the session recoverable. */
+const token = z.string().regex(/^[0-9a-f]{32}$/);
+const nickname = z
+  .string()
+  .max(100)
+  .transform((s) => s.replace(/[\p{C}\s]+/gu, ' ').trim())
+  .refine((s) => s.length > 0 && [...s].length <= NICKNAME_MAX);
+
+export const schemas = {
+  tvOpen: z.object({ token }),
+  playerJoin: z.object({ code, token, nickname }),
+  playerResume: z.object({ code, token }),
+  playerUpdate: z.object({
+    character: z.enum(CHARACTERS).optional(),
+    color: z.enum(COLORS).optional(),
+    ready: z.boolean().optional(),
+  }),
+};
+
+export type PlayerUpdate = z.infer<typeof schemas.playerUpdate>;
+
+export interface PlayerView {
+  id: PlayerId;
+  nickname: string;
+  character: CharacterId;
+  color: ColorId;
+  ready: boolean;
+  connected: boolean;
+}
+
+export type Phase = 'lobby' | 'match';
+export type StartBlocker = 'too_few_players' | 'not_ready';
+
+/** Everything a screen may show. Contains no secrets, so the same view goes to the TV and to every phone. */
+export interface RoomView {
+  code: string;
+  phase: Phase;
+  players: PlayerView[];
+  /** The player whose phone can start the match. */
+  captainId: PlayerId | null;
+  startBlocker: StartBlocker | null;
+}
+
+export type ErrorCode =
+  | 'bad_request'
+  | 'room_not_found'
+  | 'player_not_found'
+  | 'room_full'
+  | 'match_in_progress'
+  | 'nickname_taken'
+  | 'character_taken'
+  | 'color_taken'
+  | 'not_captain'
+  | 'server_full'
+  | StartBlocker;
+
+export type Result<T = object> = ({ ok: true } & T) | { ok: false; error: ErrorCode };
+export type Ack<T = object> = (result: Result<T>) => void;
+
+export interface TvOpened {
+  room: RoomView;
+  /** Address for the QR code. */
+  joinUrl: string;
+}
+export interface PlayerJoined {
+  room: RoomView;
+  playerId: PlayerId;
+}
+
+export interface ClientToServerEvents {
+  'tv:open': (msg: { token: string }, ack: Ack<TvOpened>) => void;
+  'player:join': (msg: { code: string; token: string; nickname: string }, ack: Ack<PlayerJoined>) => void;
+  'player:resume': (msg: { code: string; token: string }, ack: Ack<PlayerJoined>) => void;
+  'player:update': (msg: PlayerUpdate, ack: Ack) => void;
+  'player:leave': (ack: Ack) => void;
+  'match:start': (ack: Ack) => void;
+  'match:end': (ack: Ack) => void;
+  /** Server time in ms. Used for connection checks now and for timing taps in rhythm challenges later. */
+  clock: (ack: (now: number) => void) => void;
+}
+
+export interface ServerToClientEvents {
+  'room:state': (room: RoomView) => void;
+  /** The same player opened the game somewhere else; this connection is closed. */
+  'session:replaced': () => void;
+}
+
+export const createToken = (): string =>
+  // randomUUID needs HTTPS, which a game on the home network does not have.
+  [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');

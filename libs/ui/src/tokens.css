@@ -1,0 +1,80 @@
+@import '@fontsource/bungee/latin.css';
+@import '@fontsource/bungee/latin-ext.css';
+@import '@fontsource-variable/lexend';
+
+:root {
+  --night: #08191d;
+  --booth: #0f2a30;
+  --booth-high: #1a3c43;
+  --smoke: #a9c5c4;
+  --light: #f6f3e6;
+  --amber: #ffb52e;
+  --amber-deep: #b86f00;
+  --ink: #08191d;
+
+  --red: #ff5f52;
+  --orange: #ff9a3d;
+  --yellow: #ffe352;
+  --green: #6bdc5c;
+  --teal: #35dccb;
+  --blue: #5aa5ff;
+  --violet: #b08bff;
+  --pink: #ff86cb;
+
+  --display: 'Bungee', 'Arial Black', sans-serif;
+  --text: 'Lexend Variable', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ol,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+body {
+  background: var(--night);
+  color: var(--light);
+  font-family: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

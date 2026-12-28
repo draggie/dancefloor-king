@@ -1,0 +1,49 @@
+@import '@krol/ui/tokens.css';
+
+/* 1rem is 10 px on the TV's 1920 x 1080 canvas; a browser window of any size shows the same picture, scaled. */
+html {
+  font-size: min(calc(100vw / 192), calc(100vh / 108));
+}
+
+body {
+  overflow: hidden;
+}
+
+#root {
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+.screen {
+  position: relative;
+  width: 192rem;
+  height: 108rem;
+  /* TVs may crop the edges. */
+  padding: 5.4rem 9.6rem;
+  overflow: hidden;
+  font-size: 2.8rem;
+}
+
+.button {
+  padding: 1.8rem 4.4rem 1.6rem;
+  border: 0;
+  border-radius: 1.6rem;
+  background: var(--amber);
+  box-shadow: 0 0.8rem 0 var(--amber-deep);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 3.4rem;
+}
+
+.button:focus-visible,
+.button:hover {
+  outline: 0.6rem solid var(--light);
+  outline-offset: 0.5rem;
+}
+
+.button:active {
+  transform: translateY(0.6rem);
+  box-shadow: 0 0.2rem 0 var(--amber-deep);
+}

@@ -1,0 +1,244 @@
+.opening {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  height: 100%;
+  gap: 3rem;
+  font-size: 4rem;
+}
+
+.opening svg {
+  width: 30rem;
+}
+
+.offline {
+  position: absolute;
+  inset: auto 9.6rem 5.4rem;
+  padding: 2rem 3rem;
+  border-radius: 1.6rem;
+  background: var(--light);
+  color: var(--ink);
+  font-size: 3.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.lobby {
+  display: grid;
+  grid-template-columns: 50rem 1fr;
+  gap: 8rem;
+  height: 100%;
+}
+
+.entrance {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo {
+  color: var(--amber);
+  font: 400 6.6rem/0.98 var(--display);
+}
+
+.logo span {
+  display: block;
+}
+
+.qr {
+  width: 50rem;
+  height: 50rem;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: var(--light);
+}
+
+.qr svg {
+  display: block;
+}
+
+.code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.code > p:first-child {
+  color: var(--smoke);
+  font-size: 2.2rem;
+  line-height: 1.5;
+}
+
+.code-letters {
+  display: flex;
+  gap: 0.6rem;
+  font: 400 4.8rem/1 var(--display);
+}
+
+.code-letters span {
+  display: grid;
+  place-items: center;
+  width: 6.2rem;
+  height: 7.6rem;
+  border-radius: 1rem;
+  background: var(--booth-high);
+}
+
+.club {
+  display: grid;
+  grid-template-rows: auto 1fr 9rem;
+  gap: 3rem;
+  min-width: 0;
+}
+
+.host {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  /* The ball hangs from the ceiling. */
+  margin-top: -5.4rem;
+}
+
+.host svg {
+  flex: none;
+  width: 21rem;
+}
+
+.host p {
+  position: relative;
+  padding: 2.6rem 3.6rem;
+  border-radius: 2rem;
+  background: var(--light);
+  color: var(--ink);
+  font-size: 3.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.host p::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -2.2rem;
+  border: solid transparent;
+  border-width: 1.6rem 2.4rem 1.6rem 0;
+  border-right-color: var(--light);
+  transform: translateY(-50%);
+}
+
+.floor {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 1.4rem;
+  min-height: 0;
+}
+
+.tile {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 1.6rem;
+}
+
+.tile-empty {
+  background: var(--booth-high);
+  animation: glow 5s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.tile-lit {
+  animation: light-up 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+.tile-figure {
+  position: absolute;
+  inset: 0 0 5.6rem;
+  animation: hop 0.35s ease-out;
+}
+
+@keyframes hop {
+  40% {
+    transform: translateY(-1.6rem);
+  }
+}
+
+.tile-figure svg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 96%;
+  transform: translateX(-50%);
+}
+
+.tile-name {
+  position: absolute;
+  /* Overlaps the edge, so the tile's color does not show through the rounded corners. */
+  inset: auto -0.2rem -0.2rem;
+  display: grid;
+  place-items: center;
+  height: 5.8rem;
+  background: var(--ink);
+  font-size: 2.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tile-status {
+  position: absolute;
+  bottom: 5.6rem;
+  left: 0;
+  padding: 0.8rem 1.6rem 0.4rem;
+  border-radius: 0 1rem 0 0;
+  background: var(--ink);
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+.tile[data-ready] {
+  box-shadow: inset 0 0 0 0.8rem var(--light);
+}
+
+.tile[data-offline] {
+  background: var(--booth-high) !important;
+}
+
+.tile[data-offline] .tile-figure {
+  opacity: 0.35;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.match {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: 4rem;
+  height: 100%;
+}
+
+.match .floor {
+  width: 124rem;
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "analytics": false,
+  "neverConnectToCloud": true,
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*", "{workspaceRoot}/tsconfig.base.json", "{workspaceRoot}/yarn.lock"]
+  },
+  "targetDefaults": {
+    "build": { "cache": true, "inputs": ["default", "^default"], "outputs": ["{projectRoot}/dist"] },
+    "typecheck": { "cache": true, "inputs": ["default", "^default"] },
+    "test": { "cache": true, "inputs": ["default", "^default"] },
+    "dev": { "continuous": true }
+  }
+}

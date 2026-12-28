@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-webos
+.nx
+.yarn/*
+!.yarn/releases
+wyniki
+*.ipk
+.DS_Store
+.start-hash
+e2e/zrzuty

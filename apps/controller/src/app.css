@@ -1,0 +1,268 @@
+@import '@krol/ui/tokens.css';
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--light);
+  outline-offset: 3px;
+}
+
+.phone {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+}
+
+.center {
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.center h1 {
+  font: 400 26px/1.15 var(--display);
+}
+
+.primary {
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 20px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--amber);
+  box-shadow: 0 5px 0 var(--amber-deep);
+  color: var(--ink);
+  font: 400 21px/1.2 var(--display);
+}
+
+.primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--amber-deep);
+}
+
+.primary:disabled {
+  background: var(--booth-high);
+  box-shadow: none;
+  color: var(--smoke);
+}
+
+.quiet {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  background: none;
+  color: var(--smoke);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.message {
+  min-height: 24px;
+  color: var(--amber);
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+}
+
+.join {
+  align-self: center;
+  display: grid;
+  gap: 22px;
+  padding: 24px;
+}
+
+.logo {
+  color: var(--amber);
+  font: 400 clamp(36px, 12.5vw, 56px) / 1 var(--display);
+}
+
+.logo span {
+  display: block;
+}
+
+.join label {
+  display: grid;
+  gap: 8px;
+  color: var(--smoke);
+}
+
+.join input {
+  width: 100%;
+  height: 60px;
+  padding: 0 18px;
+  border: 2px solid var(--smoke);
+  border-radius: 14px;
+  background: var(--booth);
+  color: var(--light);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.join input:focus {
+  border-color: var(--amber);
+  outline: none;
+}
+
+.join .code-input {
+  font: 400 30px var(--display);
+  letter-spacing: 0.3em;
+}
+
+.room {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+}
+
+.me {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px 0;
+  color: var(--ink);
+  transition: background-color 0.2s;
+}
+
+.me svg {
+  flex: none;
+  width: 116px;
+}
+
+.me div {
+  min-width: 0;
+  padding-bottom: 18px;
+}
+
+.me h1 {
+  font: 700 26px/1.15 var(--text);
+  overflow-wrap: anywhere;
+}
+
+.room[data-big] .me {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.room[data-big] .me svg {
+  order: 1;
+  width: min(68vw, 38vh, 280px);
+}
+
+.room[data-big] .me div {
+  padding: 12px 0 0;
+}
+
+.picks {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: 18px 20px 6px;
+}
+
+legend {
+  padding: 0 0 8px;
+  color: var(--smoke);
+}
+
+.characters,
+.colors {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.characters button {
+  display: grid;
+  min-width: 0;
+  padding: 6px 2px 8px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background: var(--booth-high);
+  font-size: min(13px, 3.1vw);
+}
+
+.characters svg {
+  width: 100%;
+  max-height: 11vh;
+}
+
+.characters span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.colors button {
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.picks button[aria-pressed='true'] {
+  border: 4px solid var(--light);
+}
+
+.characters button:disabled {
+  background: none;
+  color: var(--smoke);
+}
+
+.characters button:disabled svg {
+  opacity: 0.35;
+}
+
+.colors button:disabled {
+  opacity: 0.18;
+}
+
+.status {
+  align-self: center;
+  padding: 20px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+footer {
+  display: grid;
+  gap: 8px;
+  padding: 0 20px calc(env(safe-area-inset-bottom) + 12px);
+}
+
+.offline {
+  position: fixed;
+  inset: auto 12px calc(env(safe-area-inset-bottom) + 12px);
+  max-width: 456px;
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--light);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
+}

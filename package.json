@@ -1,0 +1,31 @@
+{
+  "name": "krol-parkietu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "yarn@4.19.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "dev": "nx run-many -t dev",
+    "build": "nx run-many -t build",
+    "start": "node apps/server/dist/main.js",
+    "typecheck": "nx run-many -t typecheck",
+    "test": "nx run-many -t test",
+    "e2e": "vitest run --root e2e",
+    "tv:package": "node apps/tv/webos/package.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "nx": "24.2.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

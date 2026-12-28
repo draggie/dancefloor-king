@@ -1,0 +1,24 @@
+{
+  "name": "@krol/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node22 --format=esm --packages=external --alias:@krol/protocol=../../libs/protocol/src/index.ts --alias:@krol/game-engine=../../libs/game-engine/src/index.ts --outfile=dist/main.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@krol/game-engine": "workspace:*",
+    "@krol/protocol": "workspace:*",
+    "sirv": "^3.0.2",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.23.16"
+  }
+}
