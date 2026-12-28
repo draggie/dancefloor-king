@@ -1,0 +1,315 @@
+/*
+ * Movement of the animals and Pani Kula. Animations named `beat-…` last a whole number of beats, so the TV can line
+ * them up with the music.
+ */
+.character {
+  display: block;
+  overflow: visible;
+}
+
+.c-all {
+  transform-origin: 100px 200px;
+}
+.c-head {
+  transform-origin: 100px 145px;
+}
+
+.c-arm {
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.c-arm-left {
+  transform: translate(60px, 180px) rotate(-60deg) scale(0.4);
+}
+.c-arm-right {
+  transform: translate(140px, 180px) rotate(60deg) scale(0.4);
+}
+
+.c-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.3s infinite;
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+[data-mood='dance'] .c-all {
+  animation: beat-bounce calc(var(--beat) * 2) infinite;
+}
+[data-mood='dance'] .c-head {
+  animation: beat-nod calc(var(--beat) * 2) infinite;
+}
+[data-mood='dance'] .c-instrument,
+[data-mood='ready'] .c-instrument {
+  animation: beat-strum var(--beat) infinite;
+}
+@keyframes beat-bounce {
+  0%,
+  50%,
+  100% {
+    transform: scale(1.03, 0.96);
+  }
+  25% {
+    transform: translateX(-5px) rotate(-3deg);
+  }
+  75% {
+    transform: translateX(5px) rotate(3deg);
+  }
+}
+@keyframes beat-nod {
+  0%,
+  50%,
+  100% {
+    transform: translateY(5px);
+  }
+  25% {
+    transform: translateY(-3px) rotate(4deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-4deg);
+  }
+}
+@keyframes beat-strum {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+[data-mood='think'] .c-head {
+  animation: ponder 2.6s ease-in-out infinite;
+}
+@keyframes ponder {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+/* One arm up: the answer is in. */
+[data-mood='ready'] .c-arm-right {
+  transform: translate(164px, 176px) rotate(16deg);
+}
+[data-mood='ready'] .c-all {
+  animation: pop-up 0.4s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+@keyframes pop-up {
+  0% {
+    transform: scale(1.15, 0.78);
+  }
+  45% {
+    transform: translateY(-16px) scale(0.94, 1.1);
+  }
+}
+
+[data-mood='happy'] .c-arm-left {
+  transform: translate(36px, 176px) rotate(-18deg);
+}
+[data-mood='happy'] .c-arm-right {
+  transform: translate(164px, 176px) rotate(18deg);
+}
+[data-mood='happy'] .c-all {
+  animation: beat-jump var(--beat) infinite;
+}
+[data-mood='happy'] .c-instrument {
+  animation: beat-strum calc(var(--beat) / 2) infinite;
+}
+@keyframes beat-jump {
+  0%,
+  100% {
+    transform: scale(1.1, 0.88);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  45% {
+    transform: translateY(-34px) scale(0.96, 1.06);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+}
+
+[data-mood='sad'] .c-all {
+  transform: translateY(12px) scale(1.02, 0.92);
+  transition: transform 0.5s ease-out;
+}
+[data-mood='sad'] .c-head {
+  transform: translateY(10px) rotate(9deg);
+  animation: sigh 2.4s ease-in-out infinite;
+}
+@keyframes sigh {
+  50% {
+    transform: translateY(16px) rotate(6deg);
+  }
+}
+.c-tear {
+  animation: tear 1.5s ease-in infinite;
+}
+@keyframes tear {
+  from {
+    opacity: 1;
+  }
+  80%,
+  to {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+}
+
+[data-mood='shocked'] .c-arm-left {
+  transform: translate(36px, 176px) rotate(-34deg);
+}
+[data-mood='shocked'] .c-arm-right {
+  transform: translate(164px, 176px) rotate(34deg);
+}
+[data-mood='shocked'] .c-all {
+  animation: shiver 0.09s linear infinite;
+}
+@keyframes shiver {
+  0% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: translateX(-3px);
+  }
+}
+[data-mood='frozen'] .c-eyes {
+  animation: none;
+}
+.c-ice {
+  transform-origin: 100px 200px;
+  animation: ice-in 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+@keyframes ice-in {
+  from {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* Pani Kula */
+.pani-kula {
+  display: block;
+  overflow: visible;
+}
+.k-swing {
+  transform-origin: 100px -60px;
+  animation: beat-swing calc(var(--beat) * 4) ease-in-out infinite;
+}
+@keyframes beat-swing {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+.k-glint {
+  animation: glint 1.7s ease-in-out infinite;
+}
+.k-glint:nth-child(2n) {
+  animation-delay: -0.6s;
+}
+.k-glint:nth-child(3n) {
+  animation-delay: -1.1s;
+}
+@keyframes glint {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.k-meridians {
+  animation: k-turn 1.6s linear infinite;
+}
+@keyframes k-turn {
+  to {
+    transform: translateX(26px);
+  }
+}
+.k-mouth {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+[data-talking] .k-mouth {
+  animation: talk 0.26s ease-in-out infinite;
+}
+@keyframes talk {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1.15);
+  }
+}
+[data-talking] .k-ball {
+  animation: k-chat 0.52s ease-in-out infinite;
+}
+@keyframes k-chat {
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+.k-ball {
+  transform-origin: 100px 40px;
+}
+.k-hand {
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.k-hand-left {
+  transform: translate(14px, 150px) rotate(-150deg);
+}
+.k-hand-right {
+  transform: translate(186px, 150px) rotate(150deg);
+}
+[data-host='wow'] .k-hand-left,
+[data-host='party'] .k-hand-left {
+  transform: translate(22px, 130px) rotate(-38deg);
+}
+[data-host='wow'] .k-hand-right,
+[data-host='party'] .k-hand-right {
+  transform: translate(178px, 130px) rotate(38deg);
+}
+[data-host='point'] .k-hand-right {
+  transform: translate(178px, 130px) rotate(82deg);
+}
+[data-host='party'] .k-ball {
+  animation: beat-party var(--beat) infinite;
+}
+@keyframes beat-party {
+  0%,
+  100% {
+    transform: translateY(6px) scale(1.04, 0.95);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.k-brows {
+  transition: transform 0.25s;
+}
+[data-host='wow'] .k-brows,
+[data-host='party'] .k-brows {
+  transform: translateY(-9px);
+}
+[data-host='tense'] .k-brows {
+  transform: translateY(5px);
+}

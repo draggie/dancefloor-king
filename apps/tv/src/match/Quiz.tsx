@@ -1,41 +1,58 @@
 import type { QuizTvView } from '@krol/game-engine';
-import type { RoomView } from '@krol/protocol';
-import { LETTERS } from '@krol/ui';
-import { Badge, Crowd } from './Badge.tsx';
+import type { PlayerView } from '@krol/protocol';
+import { LETTERS, type Mood } from '@krol/ui';
+import { useEffect, useRef } from 'react';
+import { Cast } from '../show/Cast.tsx';
+import { burst, burstFrom } from '../show/Particles.tsx';
+import { Voters } from './Badge.tsx';
+import type { ChallengeScreenProps } from './types.ts';
 
-export function Quiz({ room, view }: { room: RoomView; view: QuizTvView }) {
-  const revealed = view.correct !== null;
+function Flag({ stripes, colors }: NonNullable<QuizTvView['flag']>) {
   return (
-    <div className="quiz" key={view.round}>
-      <p className="round">
-        Pytanie {view.round + 1} z {view.rounds}
-      </p>
-      <div className="question">
-        {view.flag && (
-          <div className="flag" data-stripes={view.flag.stripes} role="img" aria-label="Flaga">
-            {view.flag.colors.map((color) => (
-              <span key={color} style={{ background: color }} />
-            ))}
-          </div>
-        )}
-        <h2>{view.text}</h2>
-      </div>
-      <ol className="answers">
+    <div className="flag" data-stripes={stripes} role="img" aria-label="Flaga">
+      {colors.map((color) => (
+        <span key={color} style={{ background: color }} />
+      ))}
+    </div>
+  );
+}
+
+export function answerMood(stage: string, answered: boolean, right: boolean): Mood {
+  if (stage === 'answer') return answered ? 'ready' : 'think';
+  if (stage === 'suspense') return answered ? 'shocked' : 'think';
+  return right ? 'happy' : 'sad';
+}
+
+export function Quiz({ room, view, frame }: ChallengeScreenProps<QuizTvView>) {
+  const revealed = view.stage === 'reveal';
+  const answers = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    if (!revealed) return;
+    burstFrom(answers.current!.querySelector('[data-result="right"]'), { kind: 'spark', colors: ['yellow', 'teal'], count: 70, power: 90 });
+    if (room.players.some((p) => view.choices[p.id] === view.correct)) burst({ x: 96, y: 78, count: 70, power: 95 });
+  }, [revealed]);
+
+  const mood = ({ id }: PlayerView) => answerMood(view.stage, view.answered.includes(id), view.choices[id] === view.correct);
+  return frame({
+    question: view.text,
+    kicker: `, pytanie ${view.round + 1} z ${view.rounds}`,
+    picture: view.flag && <Flag {...view.flag} />,
+    content: (
+      <ol className="answers" key={view.round} data-step={view.stage} ref={answers}>
         {view.options.map((option, i) => (
-          <li key={option} data-result={revealed ? (i === view.correct ? 'right' : 'wrong') : undefined}>
+          <li
+            key={option}
+            data-letter={i}
+            data-result={revealed ? (i === view.correct ? 'right' : 'wrong') : undefined}
+            style={{ animationDelay: `${0.25 + i * 0.1}s` }}
+          >
             <span className="letter">{LETTERS[i]}</span>
             <span className="answer-text">{option}</span>
-            <span className="voters">
-              {room.players
-                .filter((p) => view.choices[p.id] === i)
-                .map((p) => (
-                  <Badge key={p.id} player={p} />
-                ))}
-            </span>
+            <Voters room={room} votes={view.choices} value={i} />
           </li>
         ))}
       </ol>
-      <Crowd room={room} lit={revealed ? Object.keys(view.choices).filter((id) => view.choices[id] === view.correct) : view.answered} />
-    </div>
-  );
+    ),
+    cast: <Cast players={room.players} mood={mood} />,
+  });
 }

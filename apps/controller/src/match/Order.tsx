@@ -1,5 +1,7 @@
 import type { OrderAction, OrderPhoneView } from '@krol/game-engine';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { feel } from '../feel.ts';
+import { Reaction } from './Reaction.tsx';
 import type { ChallengeScreenProps } from './screens.ts';
 
 function verdict(view: OrderPhoneView): string {
@@ -8,14 +10,26 @@ function verdict(view: OrderPhoneView): string {
   return `${(view.myPairs ?? 0) >= 4 ? 'Blisko!' : 'Tym razem nie.'} Tak miało być:`;
 }
 
-function Task({ view, act }: ChallengeScreenProps<OrderPhoneView>) {
+function Verdict({ perfect, text }: { perfect: boolean; text: string }) {
+  useEffect(() => feel(perfect ? 'good' : 'bad'), []);
+  return (
+    <h2 className="question verdict" data-good={perfect || undefined}>
+      {text}
+    </h2>
+  );
+}
+
+function Task({ view, me, act }: ChallengeScreenProps<OrderPhoneView>) {
   const [picked, setPicked] = useState<number[]>([]);
   const order = view.myOrder ?? picked;
 
+  if (view.stage === 'suspense') {
+    return <Reaction me={me} mood="shocked" title={view.myOrder ? 'Zapisane!' : 'Czas minął!'} text="Patrz na telewizor…" as="suspense" />;
+  }
   if (view.solution) {
     return (
       <div className="options">
-        <h2 className="question">{verdict(view)}</h2>
+        <Verdict perfect={view.myPairs === 6} text={verdict(view)} />
         {view.solution.map(({ label, fact }, i) => (
           <div key={label} className="option answer" data-result={view.myPairs === 6 ? 'right' : undefined}>
             <span className="letter">{i + 1}</span>
@@ -38,10 +52,14 @@ function Task({ view, act }: ChallengeScreenProps<OrderPhoneView>) {
             key={label}
             type="button"
             className="option answer"
+            data-letter={i}
             aria-pressed={place >= 0}
             disabled={view.myOrder !== null}
             // Taking one back also takes back everything placed after it.
-            onClick={() => setPicked(place >= 0 ? order.slice(0, place) : [...order, i])}
+            onClick={() => {
+              feel('tap');
+              setPicked(place >= 0 ? order.slice(0, place) : [...order, i]);
+            }}
           >
             <span className="letter">{place >= 0 ? place + 1 : ''}</span>
             <strong>{label}</strong>
@@ -52,7 +70,10 @@ function Task({ view, act }: ChallengeScreenProps<OrderPhoneView>) {
         type="button"
         className="primary"
         disabled={order.length < view.labels.length || view.myOrder !== null}
-        onClick={() => act({ round: view.round, order } satisfies OrderAction)}
+        onClick={() => {
+          feel('lock');
+          act({ round: view.round, order } satisfies OrderAction);
+        }}
       >
         {view.myOrder ? 'Zapisane' : 'Zatwierdź'}
       </button>

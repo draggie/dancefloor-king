@@ -9,6 +9,8 @@ import { lanAddress, phoneOrigin } from './network.ts';
 const PORT = Number(process.env.PORT ?? 3000);
 /** Set when hosted, e.g. https://example.com. Unset means a game on the home network. */
 const PUBLIC_URL = process.env.PUBLIC_URL;
+/** For tests: a shorter match, or one challenge all the time. */
+const { SETS, ONLY } = process.env;
 // Works from both apps/server/src and apps/server/dist.
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const MAX_REPORT_BYTES = 100_000;
@@ -68,6 +70,7 @@ const http = createServer((req, res) => {
 
 createGameServer(http, {
   joinUrl: (code, host) => `${phoneOrigin(host, PORT, PUBLIC_URL)}/?k=${code}`,
+  rules: { ...(SETS && { sets: Number(SETS) }), ...(ONLY && { only: ONLY }) },
 });
 
 http.on('error', (error: NodeJS.ErrnoException) => {

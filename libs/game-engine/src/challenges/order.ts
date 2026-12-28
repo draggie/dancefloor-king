@@ -4,6 +4,7 @@ import { pickContent, rank, shuffle, speedBonus, type ChallengeModule } from '..
 
 export const ORDER_ROUNDS = 3;
 export const ORDER_ANSWER_MS = 30_000;
+export const ORDER_SUSPENSE_MS = 1_800;
 export const ORDER_REVEAL_MS = 7_000;
 
 interface Task {
@@ -21,7 +22,7 @@ export interface OrderState {
   players: readonly PlayerId[];
   tasks: Task[];
   round: number;
-  stage: 'answer' | 'reveal';
+  stage: 'answer' | 'suspense' | 'reveal';
   endsAt: number;
   answers: Record<PlayerId, Answer>[];
 }
@@ -32,7 +33,7 @@ export interface OrderAction {
 interface OrderBase {
   round: number;
   rounds: number;
-  stage: 'answer' | 'reveal';
+  stage: 'answer' | 'suspense' | 'reveal';
   endsAt: number;
   text: string;
   labels: string[];
@@ -74,7 +75,6 @@ export const order: ChallengeModule<OrderState, OrderAction, OrderTvView, OrderP
   title: 'Po kolei',
   howTo: 'Ułóż cztery rzeczy we właściwej kolejności. Dotykaj ich na telefonie od pierwszej do ostatniej.',
   usesCategory: true,
-  duel: false,
 
   start({ players, now, category, seen, random }) {
     const tasks = pickContent(orderQuestions(category!), ORDER_ROUNDS, { seen, random }).map((q): Task => {
@@ -114,7 +114,10 @@ export const order: ChallengeModule<OrderState, OrderAction, OrderTvView, OrderP
     if (!answers) return state;
     if (state.stage === 'answer') {
       const everyone = present.length > 0 && present.every((id) => Object.hasOwn(answers, id));
-      return everyone || now >= state.endsAt ? { ...state, stage: 'reveal', endsAt: now + ORDER_REVEAL_MS } : state;
+      return everyone || now >= state.endsAt ? { ...state, stage: 'suspense', endsAt: now + ORDER_SUSPENSE_MS } : state;
+    }
+    if (state.stage === 'suspense') {
+      return now >= state.endsAt ? { ...state, stage: 'reveal', endsAt: now + ORDER_REVEAL_MS } : state;
     }
     return now >= state.endsAt
       ? { ...state, round: state.round + 1, stage: 'answer', endsAt: now + ORDER_ANSWER_MS }
@@ -155,6 +158,8 @@ export const order: ChallengeModule<OrderState, OrderAction, OrderTvView, OrderP
         }).length,
       })),
     ),
+
+  freezeFrom: (state) => state.endsAt - ORDER_ANSWER_MS,
 
   contentIds: (state) => state.tasks.map((t) => t.id),
 };

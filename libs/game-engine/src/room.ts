@@ -3,6 +3,7 @@ import {
   COLORS,
   MAX_PLAYERS,
   MIN_PLAYERS,
+  type Choice,
   type ErrorCode,
   type PlayerId,
   type PlayerUpdate,
@@ -13,11 +14,11 @@ import {
 import {
   act,
   advanceMatch,
+  choose,
   matchDeadline,
   removeFromMatch,
   startMatch,
   viewMatch,
-  vote,
   type Env,
   type MatchState,
 } from './match.ts';
@@ -40,7 +41,7 @@ export type RoomEvent =
   | { type: 'leave'; playerId: PlayerId }
   | { type: 'start'; by: Actor }
   | { type: 'end'; by: Actor }
-  | { type: 'vote'; playerId: PlayerId; set: number; option: number }
+  | { type: 'choose'; playerId: PlayerId; set: number; choice: Choice }
   | { type: 'act'; playerId: PlayerId; set: number; input: unknown }
   /** The room's deadline has passed. */
   | { type: 'tick' };
@@ -151,8 +152,8 @@ export function reduceRoom(state: RoomState, event: RoomEvent, env: Env): Transi
       if (event.by.type === 'player' && event.by.id !== state.captainId) return fail('not_captain');
       return done({ ...state, match: null, players: players.map((p) => ({ ...p, ready: false })) });
     }
-    case 'vote':
-      return done({ ...state, match: match && vote(match, event.playerId, event.set, event.option) });
+    case 'choose':
+      return done({ ...state, match: match && choose(match, event.playerId, event.set, event.choice) });
     case 'act':
       return done({ ...state, match: match && act(match, event.playerId, event.set, event.input, env.now) });
     case 'tick':

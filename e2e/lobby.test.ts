@@ -69,6 +69,11 @@ it('takes a group from the QR code to a running match, through reloads and lost 
   await tv.getByText('W co gramy?').waitFor();
   await jan.page.reload();
   await jan.page.getByText('W co gramy?').waitFor();
+  await shot(tv, '7-tv-glosowanie');
+  await jan.page.locator('.option').first().click();
+  await jan.page.locator('.option[aria-pressed=true]').waitFor();
+  await tv.locator('.vote [data-leading]').waitFor();
+  await shot(jan.page, '8-telefon-glosowanie');
 
   // Ending the match returns everyone to the lobby.
   ola.page.on('dialog', (dialog) => void dialog.accept());

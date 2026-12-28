@@ -8,7 +8,7 @@ const root = join(import.meta.dirname, '..');
 const shots = join(import.meta.dirname, 'zrzuty');
 
 /** A real server and Chrome for one test file. Each file needs its own port, because files run side by side. */
-export function setUp(port: number) {
+export function setUp(port: number, env: Record<string, string> = {}) {
   const base = `http://127.0.0.1:${port}`;
   const errors: string[] = [];
   let server: ChildProcess;
@@ -16,7 +16,7 @@ export function setUp(port: number) {
 
   async function startServer() {
     server = spawn(process.execPath, [join(root, 'apps/server/dist/main.js')], {
-      env: { ...process.env, PORT: `${port}` },
+      env: { ...process.env, PORT: `${port}`, ...env },
       stdio: 'ignore',
     });
     for (let i = 0; i < 50; i++) {

@@ -17,7 +17,7 @@
     "start": "node apps/server/dist/main.js",
     "typecheck": "nx run-many -t typecheck",
     "test": "nx run-many -t test",
-    "e2e": "vitest run --root e2e",
+    "e2e": "vitest run --root e2e --maxWorkers 2",
     "tv:package": "node apps/tv/webos/package.mjs"
   },
   "devDependencies": {

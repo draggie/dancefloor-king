@@ -7,6 +7,12 @@ html {
 
 body {
   overscroll-behavior: none;
+  /* A glow of the club from above and from the floor. */
+  background:
+    radial-gradient(120% 55% at 50% 0%, #3a1c55, transparent),
+    radial-gradient(120% 45% at 50% 100%, #0f4a55, transparent),
+    var(--night);
+  background-attachment: fixed;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -137,6 +143,7 @@ button {
 
 .me {
   position: relative;
+  overflow: hidden;
   display: flex;
   align-items: flex-end;
   gap: 14px;
@@ -168,6 +175,7 @@ button {
 
 .room[data-big] .me svg {
   order: 1;
+  margin-top: 28px;
   width: min(68vw, 38vh, 280px);
 }
 
@@ -205,6 +213,7 @@ legend {
 }
 
 .characters svg {
+  overflow: hidden;
   width: 100%;
   max-height: 11vh;
 }

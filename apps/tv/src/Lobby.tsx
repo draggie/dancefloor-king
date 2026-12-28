@@ -1,8 +1,9 @@
 import { MAX_PLAYERS, type PlayerView, type RoomView } from '@krol/protocol';
-import { DiscoBall } from '@krol/ui';
+import type { HostMood } from '@krol/ui';
 import QRCode from 'qrcode';
 import { useEffect, useRef, useState } from 'react';
 import { PlayerTile } from './PlayerTile.tsx';
+import { Host } from './show/Host.tsx';
 import { startMatch } from './useRoom.ts';
 
 function QrCode({ url }: { url: string }) {
@@ -32,6 +33,9 @@ function hostLine({ players, startBlocker, captainId }: RoomView): string {
   }
   return `Wszyscy gotowi! ${captain}, zaczynamy?`;
 }
+
+const hostMood = ({ players, startBlocker }: RoomView): HostMood =>
+  startBlocker === null ? 'party' : players.length === 0 ? 'point' : 'calm';
 
 const status = (player: PlayerView) => (!player.connected ? 'Wraca…' : player.ready ? 'Gotowe!' : undefined);
 
@@ -65,10 +69,7 @@ export function Lobby({ room, joinUrl }: { room: RoomView; joinUrl: string }) {
       </section>
 
       <section className="club">
-        <div className="host">
-          <DiscoBall />
-          <p aria-live="polite">{hostLine(room)}</p>
-        </div>
+        <Host text={hostLine(room)} mood={hostMood(room)} />
         <ul className="floor">
           {room.players.map((player) => (
             <PlayerTile key={player.id} player={player} status={status(player)} />

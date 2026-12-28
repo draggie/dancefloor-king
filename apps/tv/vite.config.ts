@@ -4,9 +4,9 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   base: '/tv/',
   plugins: [react()],
-  // webOS 24 (Chromium 108) is the oldest engine this TV generation shipped with.
+  // The TV we play on runs Chromium 132 (measured). The styles use color-mix, so older than 111 will not do.
   build: {
-    target: 'chrome108',
+    target: 'chrome120',
     chunkSizeWarningLimit: 900,
     rollupOptions: { input: { index: 'index.html', test: 'test.html' } },
   },

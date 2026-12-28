@@ -1,6 +1,7 @@
 import {
   normalizeCode,
   type Ack,
+  type Choice,
   type ClientToServerEvents,
   type ErrorCode,
   type PlayerId,
@@ -138,7 +139,7 @@ export function useGame() {
         }),
       ),
     start: () => socket.timeout(ACK_MS).emit('match:start', answer()),
-    vote: (set: number, option: number) => socket.timeout(ACK_MS).emit('match:vote', { set, option }, answer()),
+    choose: (set: number, choice: Choice) => socket.timeout(ACK_MS).emit('match:choose', { set, choice }, answer()),
     act: (set: number, action: unknown) => socket.timeout(ACK_MS).emit('match:act', { set, action }, answer()),
     end: () => socket.timeout(ACK_MS).emit('match:end', answer()),
     takeOver: () => {

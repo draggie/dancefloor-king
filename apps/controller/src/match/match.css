@@ -9,6 +9,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  position: relative;
   height: calc(env(safe-area-inset-top) + 56px);
   padding: env(safe-area-inset-top) 16px 0 10px;
   overflow: hidden;
@@ -21,8 +22,32 @@
 }
 
 .in-match > header span {
-  margin-left: auto;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.in-match > header strong {
+  min-width: 0;
+  overflow: hidden;
+  margin-right: auto;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.energy {
+  display: flex;
+  gap: 4px;
+}
+
+.energy i {
+  width: 12px;
+  height: 20px;
+  border-radius: 4px;
+  background: rgb(8 25 29 / 0.25);
+}
+
+.energy i[data-on] {
+  background: var(--ink);
 }
 
 .in-match > .primary,
@@ -33,6 +58,7 @@
 }
 
 .match-body {
+  position: relative;
   display: grid;
   min-width: 0;
 }
@@ -120,9 +146,45 @@
   color: var(--ink);
 }
 
-.option[data-result='wrong'],
-.option[data-result='other'] {
-  opacity: 0.5;
+/* The same colours and letters as on the TV. */
+.options [data-letter] {
+  min-height: 82px;
+  border-color: transparent;
+  box-shadow: inset 0 -6px 0 rgb(0 0 0 / 0.28);
+}
+.options [data-letter='0'] {
+  background: #b3322f;
+}
+.options [data-letter='1'] {
+  background: #2b56b8;
+}
+.options [data-letter='2'] {
+  background: #9c6a00;
+}
+.options [data-letter='3'] {
+  background: #1c7a4b;
+}
+.options [data-letter] .letter {
+  border-radius: 50%;
+  background: var(--light);
+}
+.options [data-letter] .letter:empty {
+  background: rgb(0 0 0 / 0.3);
+}
+.options [data-letter][aria-pressed='true'] {
+  border-color: var(--light);
+  animation: chosen 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.options [data-letter]:disabled:not([aria-pressed='true']) {
+  opacity: 0.35;
+}
+@keyframes chosen {
+  40% {
+    transform: scale(1.07);
+  }
+}
+.verdict[data-good] {
+  color: var(--yellow);
 }
 
 .big-text {
@@ -190,4 +252,323 @@
 .pad[data-hit='trap'] {
   background: var(--ink) !important;
   color: var(--light);
+}
+
+.option.compact {
+  min-height: 64px;
+  padding: 8px 16px;
+}
+
+/* Swallows every touch while the phone is frozen. */
+.ice {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 24px;
+  background: rgb(150 215 245 / 0.95);
+  color: var(--ink);
+  font: 400 52px/1 var(--display);
+  touch-action: none;
+}
+
+.powers {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.powers h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.power-done {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.targets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.targets button {
+  display: grid;
+  justify-items: center;
+  width: 76px;
+  padding: 6px 2px 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.targets svg {
+  width: 52px;
+}
+
+.targets span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.targets button:disabled {
+  opacity: 0.35;
+}
+
+.player-buttons {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 10px;
+}
+
+.player-button {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  padding: 10px 4px;
+  border: 4px solid transparent;
+  border-radius: 16px;
+  color: var(--ink);
+}
+
+.player-button svg {
+  width: 100%;
+  max-width: 110px;
+}
+
+.player-button strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-button[aria-pressed='true'] {
+  border-color: var(--light);
+}
+
+.options > p {
+  color: var(--smoke);
+  line-height: 1.45;
+}
+
+.riff {
+  align-self: center;
+  display: grid;
+  gap: 18px;
+  padding: 16px 20px;
+}
+
+.riff h2 {
+  font-size: 26px;
+  text-align: center;
+}
+
+.notes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.notes i {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--booth-high);
+}
+
+.notes i[data-on] {
+  background: var(--light);
+}
+
+.riff-pads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  touch-action: none;
+}
+
+.riff-pads button {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 22px;
+  background: var(--pad);
+  opacity: 0.28;
+  touch-action: none;
+}
+
+.riff-pads[data-open] button {
+  opacity: 0.75;
+}
+
+.riff-pads button[data-lit] {
+  opacity: 1;
+  box-shadow: inset 0 0 0 6px var(--light);
+}
+
+.ice .character {
+  width: 60%;
+  margin: 0 auto;
+}
+
+/* The player's animal reacting to what has just happened */
+.reaction {
+  position: relative;
+  align-self: stretch;
+  margin-bottom: calc(-12px - env(safe-area-inset-bottom));
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 20px;
+  overflow: hidden;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+.reaction::before {
+  content: '';
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  z-index: -1;
+  width: 200vmax;
+  height: 200vmax;
+  margin: -100vmax;
+  opacity: 0;
+}
+.reaction[data-tone='happy']::before {
+  background: repeating-conic-gradient(#6b5200 0 12deg, #3b2d00 12deg 24deg);
+  opacity: 1;
+  animation: turn 18s linear infinite;
+}
+.reaction[data-tone='sad']::before {
+  background: #2a1020;
+  opacity: 1;
+}
+.reaction[data-tone='shocked']::before {
+  background: radial-gradient(circle, #3d3a5e, #06070f 45%);
+  animation: heartbeat 0.8s infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes heartbeat {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  15% {
+    opacity: 1;
+  }
+}
+.reaction-figure {
+  width: min(64vw, 36vh, 280px);
+  margin-bottom: 66px;
+  animation: arrive 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.reaction h2 {
+  color: var(--amber);
+  font: 400 clamp(30px, 10vw, 44px) / 1.05 var(--display);
+  animation: arrive 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) 0.1s backwards;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.title-card h2 {
+  animation: arrive 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.option,
+.player-button {
+  animation: slide-in 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+}
+.option:nth-of-type(2) {
+  animation-delay: 0.05s;
+}
+.option:nth-of-type(3) {
+  animation-delay: 0.1s;
+}
+.option:nth-of-type(4) {
+  animation-delay: 0.15s;
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+.option:active,
+.player-button:active,
+.targets button:active,
+.pad:active {
+  transform: scale(0.95);
+}
+
+/* The last seconds */
+.in-match::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  box-shadow: inset 0 0 70px 14px var(--red);
+  opacity: 0;
+  pointer-events: none;
+}
+.in-match[data-ticking]::after {
+  animation: heartbeat 0.5s infinite;
+}
+
+.pads-score {
+  animation: chosen 0.2s;
+}
+.pad[data-hit='good'] {
+  animation: caught 0.3s forwards;
+}
+@keyframes caught {
+  40% {
+    transform: scale(1.18);
+  }
+}
+.riff-pads button[data-lit] {
+  transform: scale(0.95);
+}
+.riff[data-result='good'] h2 {
+  color: var(--yellow);
+}
+.riff[data-result='bad'] {
+  animation: wrong 0.35s;
+}
+@keyframes wrong {
+  20%,
+  60% {
+    transform: translateX(-10px);
+  }
+  40%,
+  80% {
+    transform: translateX(10px);
+  }
+}
+
+/* Small portraits are cut at the waist, so that feet do not cover the names. */
+.player-button svg,
+.targets svg {
+  overflow: hidden;
 }

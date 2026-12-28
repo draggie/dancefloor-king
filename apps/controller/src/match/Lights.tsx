@@ -1,7 +1,9 @@
 import type { LightsAction, LightsPhoneView } from '@krol/game-engine';
 import { CHARACTERS, COLORS, type PlayerView } from '@krol/protocol';
 import { Character, colorVar, pointsText, serverNow } from '@krol/ui';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { feel, feelCatch } from '../feel.ts';
+import { Reaction } from './Reaction.tsx';
 import type { ChallengeScreenProps } from './screens.ts';
 
 /** Traps also show another animal, so the game does not depend on telling colors apart. */
@@ -19,6 +21,8 @@ const litNow = (view: LightsPhoneView): string => {
 export function Lights({ view, me, act }: ChallengeScreenProps<LightsPhoneView>) {
   const [tapped, setTapped] = useState<number[]>([]);
   const [lit, setLit] = useState('');
+  /** Lights caught in a row without a trap. */
+  const streak = useRef(0);
   const { lights } = view;
   const schedule = useMemo(() => ({ ...view, lights }), [JSON.stringify(lights)]);
 
@@ -32,10 +36,7 @@ export function Lights({ view, me, act }: ChallengeScreenProps<LightsPhoneView>)
 
   if (view.stage === 'summary') {
     return (
-      <div className="big-text">
-        <h2>{pointsText(view.score)}</h2>
-        <p>Światła gasną. Patrz na telewizor!</p>
-      </div>
+      <Reaction me={me} mood={view.score > 0 ? 'happy' : 'sad'} title={pointsText(view.score)} text="Światła gasną. Patrz na telewizor!" as="call" />
     );
   }
 
@@ -43,13 +44,16 @@ export function Lights({ view, me, act }: ChallengeScreenProps<LightsPhoneView>)
   const tap = (index: number) => {
     if (tapped.includes(index)) return;
     setTapped([...tapped, index]);
-    navigator.vibrate?.(lights[index]!.trap ? [40, 40, 40] : 15);
+    if (lights[index]!.trap) {
+      streak.current = 0;
+      feel('trap');
+    } else feelCatch(streak.current++);
     act({ light: index, at: serverNow() } satisfies LightsAction);
   };
 
   return (
     <div className="pads-screen">
-      <p className="pads-score">{pointsText(view.score)}</p>
+      <p className="pads-score" key={view.score}>{pointsText(view.score)}</p>
       <div className="pads">
         {Array.from({ length: 9 }, (_, pad) => {
           const index = byPad.get(pad);

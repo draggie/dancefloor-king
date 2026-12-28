@@ -10,7 +10,7 @@ export function PlayerTile({ player, status }: { player: PlayerView; status?: st
       style={{ background: colorVar(player.color) }}
     >
       <div className="tile-figure" key={player.character}>
-        <Character id={player.character} color={player.color} />
+        <Character id={player.character} color={player.color} mood={!player.connected ? 'sad' : player.ready ? 'happy' : 'dance'} />
       </div>
       <p className="tile-name">{player.nickname}</p>
       {status && <p className="tile-status">{status}</p>}

@@ -1,6 +1,7 @@
 @import '@fontsource/bungee/latin.css';
 @import '@fontsource/bungee/latin-ext.css';
 @import '@fontsource-variable/lexend';
+@import './characters.css';
 
 :root {
   --night: #08191d;
@@ -20,6 +21,9 @@
   --blue: #5aa5ff;
   --violet: #b08bff;
   --pink: #ff86cb;
+
+  /* One beat of the music. The TV sets it to the song that plays. */
+  --beat: 0.508s;
 
   --display: 'Bungee', 'Arial Black', sans-serif;
   --text: 'Lexend Variable', system-ui, sans-serif;
@@ -77,4 +81,18 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* The four pads of "Powtórz riff", the same on the TV and on phones. */
+[data-pad='0'] {
+  --pad: var(--red);
+}
+[data-pad='1'] {
+  --pad: var(--yellow);
+}
+[data-pad='2'] {
+  --pad: var(--teal);
+}
+[data-pad='3'] {
+  --pad: var(--violet);
 }

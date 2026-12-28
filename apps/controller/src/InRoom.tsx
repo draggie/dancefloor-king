@@ -1,6 +1,7 @@
 import { CHARACTERS, COLORS, type PlayerView, type RoomView } from '@krol/protocol';
 import { Character, CHARACTER_NAMES, COLOR_NAMES, INSTRUMENT_NAMES, colorVar } from '@krol/ui';
 import { Match } from './match/Match.tsx';
+import { feel, playSignature } from './feel.ts';
 import type { Game } from './useGame.ts';
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
 function Me({ me }: { me: PlayerView }) {
   return (
     <header className="me" style={{ background: colorVar(me.color) }}>
-      <Character id={me.character} color={me.color} />
+      <Character id={me.character} color={me.color} mood={me.ready ? 'happy' : 'dance'} />
       <div>
         <h1>{me.nickname}</h1>
         <p>
@@ -40,7 +41,10 @@ function PickLook({ game, room, me, message }: Props) {
                   type="button"
                   aria-pressed={me.character === id}
                   disabled={!!owner}
-                  onClick={() => game.update({ character: id })}
+                  onClick={() => {
+                    playSignature(id);
+                    game.update({ character: id });
+                  }}
                 >
                   <Character id={id} color={owner?.color ?? me.color} />
                   <span>{owner ? owner.nickname : CHARACTER_NAMES[id]}</span>
@@ -60,7 +64,7 @@ function PickLook({ game, room, me, message }: Props) {
                 aria-pressed={me.color === id}
                 disabled={others.some((p) => p.color === id)}
                 style={{ background: colorVar(id) }}
-                onClick={() => game.update({ color: id })}
+                onClick={() => (feel('tap'), game.update({ color: id }))}
               />
             ))}
           </div>
@@ -70,7 +74,7 @@ function PickLook({ game, room, me, message }: Props) {
         <p className="message" role="alert">
           {message}
         </p>
-        <button type="button" className="primary" onClick={() => game.update({ ready: true })}>
+        <button type="button" className="primary" onClick={() => (feel('good'), game.update({ ready: true }))}>
           Gotowe
         </button>
         <button type="button" className="quiet" onClick={game.leave}>
@@ -101,7 +105,7 @@ function Waiting({ game, room, me, message }: Props) {
           {message}
         </p>
         {isCaptain && (
-          <button type="button" className="primary" disabled={room.startBlocker !== null} onClick={game.start}>
+          <button type="button" className="primary" disabled={room.startBlocker !== null} onClick={() => (feel('win'), game.start())}>
             Zaczynamy
           </button>
         )}

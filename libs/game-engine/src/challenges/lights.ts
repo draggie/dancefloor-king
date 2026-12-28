@@ -80,7 +80,6 @@ export const lights: ChallengeModule<LightsState, LightsAction, LightsTvView, Li
   title: 'Łap światła',
   howTo: 'Dotykaj tylko pól w swoim kolorze, zanim zgasną. Trafienie w inny kolor zabiera punkt.',
   usesCategory: false,
-  duel: true,
 
   start: ({ players, now, random }) => ({
     players,
@@ -139,6 +138,11 @@ export const lights: ChallengeModule<LightsState, LightsAction, LightsTvView, Li
         return { playerId, score: score === 0 ? 0 : score - reaction / 10_000, solved: score };
       }),
     ),
+
+  // Late enough to be busy.
+  freezeFrom: (state) => state.endsAt - LIGHTS_MS * 0.6,
+
+  duelPlays: (state, rivals) => Object.fromEntries(rivals.map((id) => [id, scoreOf(state, id)])),
 
   contentIds: () => [],
 };

@@ -65,7 +65,6 @@
 }
 
 .code > p:first-child {
-  color: var(--smoke);
   font-size: 2.2rem;
   line-height: 1.5;
 }
@@ -87,45 +86,9 @@
 
 .club {
   display: grid;
-  grid-template-rows: auto 1fr 9rem;
+  grid-template-rows: 20rem 1fr 9rem;
   gap: 3rem;
   min-width: 0;
-}
-
-.host {
-  display: flex;
-  align-items: center;
-  gap: 4rem;
-  /* The ball hangs from the ceiling. */
-  margin-top: -5.4rem;
-}
-
-.host svg {
-  flex: none;
-  width: 21rem;
-}
-
-.host p {
-  position: relative;
-  padding: 2.6rem 3.6rem;
-  border-radius: 2rem;
-  background: var(--light);
-  color: var(--ink);
-  font-size: 3.8rem;
-  font-weight: 600;
-  line-height: 1.25;
-  text-wrap: balance;
-}
-
-.host p::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: -2.2rem;
-  border: solid transparent;
-  border-width: 1.6rem 2.4rem 1.6rem 0;
-  border-right-color: var(--light);
-  transform: translateY(-50%);
 }
 
 .floor {
@@ -144,7 +107,7 @@
 }
 
 .tile-empty {
-  background: var(--booth-high);
+  background: rgb(255 255 255 / 0.09);
   animation: glow 5s ease-in-out infinite;
 }
 
@@ -185,7 +148,7 @@
   position: absolute;
   bottom: 0;
   left: 50%;
-  height: 96%;
+  height: 88%;
   transform: translateX(-50%);
 }
 
@@ -229,4 +192,31 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
+}
+
+.lobby .hostess {
+  position: relative;
+  inset: auto;
+  margin-top: -5.4rem;
+}
+
+.sound-hint {
+  position: absolute;
+  bottom: 2.4rem;
+  left: 50%;
+  z-index: 30;
+  padding: 1.4rem 3rem;
+  border-radius: 1.6rem;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: 2.8rem;
+  font-weight: 700;
+  transform: translateX(-50%);
+  animation: nudge 1s ease-in-out infinite alternate;
+}
+
+@keyframes nudge {
+  to {
+    transform: translateX(-50%) translateY(-0.8rem);
+  }
 }

@@ -1,5 +1,5 @@
 import { randomInt, randomUUID } from 'node:crypto';
-import { createRoom, reduceRoom, viewRoom, type RoomEvent, type RoomState } from '@krol/game-engine';
+import { createRoom, reduceRoom, viewRoom, type Env, type RoomEvent, type RoomState } from '@krol/game-engine';
 import { CODE_ALPHABET, CODE_LENGTH, type ErrorCode, type PlayerId, type RoomView } from '@krol/protocol';
 
 /** Long enough for a phone to lock and come back; short enough to free a place in the lobby. */
@@ -7,6 +7,8 @@ export const LOBBY_GRACE_MS = 2 * 60_000;
 /** A room nobody is connected to is dropped after this long. */
 export const EMPTY_ROOM_MS = 30 * 60_000;
 const MAX_ROOMS = 500;
+
+export type MatchRules = Pick<Env, 'sets' | 'only'>;
 
 export class Room {
   /** Secret token to player. Never leaves the server. */
@@ -21,6 +23,7 @@ export class Room {
     public state: RoomState,
     readonly tvToken: string,
     now: number,
+    private readonly rules: MatchRules = {},
   ) {
     this.emptySince = now;
   }
@@ -30,7 +33,7 @@ export class Room {
   }
 
   apply(event: RoomEvent, now: number): ErrorCode | null {
-    const result = reduceRoom(this.state, event, { now, random: Math.random });
+    const result = reduceRoom(this.state, event, { now, random: Math.random, ...this.rules });
     if (!result.ok) return result.error;
     this.state = result.state;
     return null;
@@ -92,6 +95,8 @@ export class Room {
 export class RoomStore {
   private readonly rooms = new Map<string, Room>();
 
+  constructor(private readonly rules?: MatchRules) {}
+
   get(code: string): Room | undefined {
     return this.rooms.get(code);
   }
@@ -104,7 +109,7 @@ export class RoomStore {
     do {
       code = Array.from({ length: CODE_LENGTH }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join('');
     } while (this.rooms.has(code));
-    const room = new Room(createRoom(code), tvToken, now);
+    const room = new Room(createRoom(code), tvToken, now, this.rules);
     this.rooms.set(code, room);
     return room;
   }

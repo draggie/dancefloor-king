@@ -36,10 +36,21 @@ export const schemas = {
     ready: z.boolean().optional(),
   }),
   /** `set` ties a message to the part of the match it was meant for, so one that arrives late is dropped. */
-  matchVote: z.object({ set: z.number().int(), option: z.number().int() }),
+  matchChoose: z.object({
+    set: z.number().int(),
+    choice: z.discriminatedUnion('type', [
+      z.object({ type: z.literal('vote'), option: z.number().int() }),
+      z.object({ type: z.literal('duel'), opponentId: z.string(), option: z.number().int() }),
+      z.object({ type: z.literal('predict'), winnerId: z.string() }),
+      z.object({ type: z.literal('freeze'), targetId: z.string() }),
+      z.object({ type: z.literal('double') }),
+    ]),
+  }),
   matchAct: z.object({ set: z.number().int(), action: z.unknown() }),
 };
 
+/** Everything a player decides between challenges. */
+export type Choice = z.infer<typeof schemas.matchChoose>['choice'];
 export type PlayerUpdate = z.infer<typeof schemas.playerUpdate>;
 
 export interface PlayerView {
@@ -60,19 +71,64 @@ export interface VoteOption {
   category: string | null;
 }
 
+/** What a power-up costs in energy. */
+export const POWER_COST = { freeze: 1, double: 2 } as const;
+export const MAX_ENERGY = 3;
+
+/** A power-up used before a challenge. `targetId` is the player themselves for `double`. */
+export interface PowerUse {
+  type: keyof typeof POWER_COST;
+  playerId: PlayerId;
+  targetId: PlayerId;
+}
+
+interface Rivals {
+  challengerId: PlayerId;
+  opponentId: PlayerId;
+}
+
+/** Tiles changing hands on this screen, in order. `MatchView.floor` already includes them. */
+interface Moves {
+  moves: TileMove[];
+  endsAt: number;
+}
+export interface TileMove {
+  tile: number;
+  from: PlayerId | null;
+  to: PlayerId;
+  /** When to show it. */
+  at: number;
+}
+
 /** All times are on the server's clock; see `RoomView.now`. */
 export type StageView =
+  | { type: 'opening'; endsAt: number }
   | { type: 'vote'; options: VoteOption[]; votes: Record<PlayerId, number>; endsAt: number }
-  | ({ type: 'intro'; howTo: string; endsAt: number } & VoteOption)
+  | ({ type: 'intro'; howTo: string; used: PowerUse[]; endsAt: number } & VoteOption)
   /** `view` belongs to the challenge; its screen, registered under the same id, knows the shape. */
   | ({ type: 'challenge'; view: unknown } & VoteOption)
-  | {
+  | ({
       type: 'tiles';
-      results: { playerId: PlayerId; place: number; solved: number; tiles: number }[];
-      /** Indexes of tiles that changed hands. */
-      changed: number[];
-      endsAt: number;
-    }
+      results: { playerId: PlayerId; place: number; solved: number; tiles: number; doubled: boolean }[];
+    } & Moves)
+  | { type: 'duelPick'; challengerId: PlayerId; opponents: PlayerId[]; options: VoteOption[]; endsAt: number }
+  | ({ type: 'duelIntro'; howTo: string; predictions: Record<PlayerId, PlayerId>; endsAt: number } & Rivals & VoteOption)
+  | ({
+      type: 'duel';
+      view: unknown;
+      /** Above zero the challenger is winning; at `push` either way the duel is over. */
+      bar: number;
+      push: number;
+    } & Rivals &
+      VoteOption)
+  | ({
+      type: 'duelResult';
+      winnerId: PlayerId | null;
+      predictions: Record<PlayerId, PlayerId>;
+    } & Rivals &
+      Moves)
+  | { type: 'finaleIntro'; used: PowerUse[]; endsAt: number }
+  | { type: 'finale'; view: unknown }
   | { type: 'final'; ranking: { playerId: PlayerId; place: number; tiles: number }[] };
 
 export interface MatchView {
@@ -81,6 +137,10 @@ export interface MatchView {
   /** Row by row; null is a free tile. */
   floor: (PlayerId | null)[];
   columns: number;
+  energy: Record<PlayerId, number>;
+  frozen: { playerId: PlayerId; from: number; until: number }[];
+  /** Set from the finale on: everyone's step on the tower. */
+  tower: { height: number; steps: Record<PlayerId, number> } | null;
   stage: StageView;
 }
 
@@ -131,7 +191,7 @@ export interface ClientToServerEvents {
   'player:leave': (ack: Ack) => void;
   'match:start': (ack: Ack) => void;
   'match:end': (ack: Ack) => void;
-  'match:vote': (msg: { set: number; option: number }, ack: Ack) => void;
+  'match:choose': (msg: { set: number; choice: Choice }, ack: Ack) => void;
   'match:act': (msg: { set: number; action: unknown }, ack: Ack) => void;
   /** Server time in ms. Used for connection checks. */
   clock: (ack: (now: number) => void) => void;

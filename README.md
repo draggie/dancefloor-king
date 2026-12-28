@@ -2,7 +2,7 @@
 
 Imprezowa gra na telewizor LG. Telewizor pokazuje parkiet, telefony są kontrolerami. Gra 2–8 osób.
 
-Działa lobby i mecz z trzech setów: głosowanie, wyzwanie (Szybki quiz, Po kolei albo Łap światła), zdobywanie płytek i wynik. Gra jest na razie bez dźwięku. Pojedynki, przeszkadzajki, wyzwania muzyczne i finał na wieży są w następnych etapach.
+Mecz ma trzy sety. W każdym jest głosowanie, wyzwanie (Szybki quiz, Po kolei, Powtórz riff albo Łap światła), zdobywanie płytek i pojedynek o płytki. Na końcu jest finał na wieży. Za dobrą grę dostaje się energię na Mróz i Podwójny bas. Prowadzi Pani Kula. Wyzwania „Co tu gra?” i „W punkt” są w następnych etapach.
 
 ## Uruchomienie
 
@@ -15,6 +15,7 @@ node uruchom.mjs
 Za pierwszym razem pobiorą się biblioteki. Potem Terminal pokaże adresy dla telewizora i telefonów. Jeśli macOS zapyta, czy zezwolić na połączenia przychodzące, wybierz „Zezwól”. Komputer, telewizor i telefony muszą być w tej samej sieci Wi-Fi.
 
 - **Telewizor:** otwórz adres kończący się na `/tv` w przeglądarce telewizora albo na komputerze.
+- **Dźwięk:** naciśnij raz OK na pilocie, bo przeglądarka nie włączy muzyki sama. Telefony mają własne dźwięki po pierwszym dotknięciu ekranu, a te z Androidem także wibracje (iPhone nie pozwala na nie stronom).
 - **Telefony:** zeskanuj kod z ekranu.
 - **Test telewizora:** adres kończący się na `/test`. Wyniki trafiają do folderu `wyniki`.
 
@@ -49,7 +50,7 @@ Monorepo Nx i Yarn 4. Yarn jest w repozytorium: `node .yarn/releases/yarn-4.19.0
 | --- | --- |
 | `yarn dev` | serwer (3000), ekran TV (5173/tv/) i telefon (5174) z odświeżaniem po zmianach |
 | `yarn typecheck`, `yarn test` | typy i testy |
-| `yarn build && yarn e2e` | lobby i pełny mecz w Chrome, około 2 minut; zrzuty ekranu w `e2e/zrzuty` |
+| `yarn build && yarn e2e` | lobby i cztery mecze w Chrome, około 8 minut; zrzuty ekranu w `e2e/zrzuty` |
 
 | Folder | Zawartość |
 | --- | --- |
@@ -59,14 +60,18 @@ Monorepo Nx i Yarn 4. Yarn jest w repozytorium: `node .yarn/releases/yarn-4.19.0
 | `libs/protocol` | wiadomości między ekranami a serwerem i ich walidacja |
 | `libs/game-engine` | zasady gry jako czyste funkcje |
 | `libs/questions` | pytania w plikach JSON |
-| `libs/ui` | postacie, kolory, czcionki |
+| `libs/ui` | postacie, Pani Kula, kolory, czcionki |
 
 **Nowe pytania** dopisuje się w `libs/questions/src/quiz.json` i `order.json`. W quizie pierwsza odpowiedź jest poprawna, a w „Po kolei” elementy stoją we właściwej kolejności; gra sama je miesza.
 
 **Nowe wyzwanie** to moduł zgodny z `ChallengeModule` (`libs/game-engine/src/challenge.ts`) dopisany w `challenges/index.ts` oraz jego dwa ekrany dopisane w plikach `match/screens.ts` aplikacji `tv` i `controller`. Na końcu oddaje kolejność graczy i nic więcej, więc parkiet, pojedynki i finał nie znają jego wnętrza.
 
+**Muzyka i efekty** są nasze: komponuje je i syntezuje kod w `apps/tv/audio`. Po zmianie nut uruchom `node apps/tv/audio/render.ts` (około minuty, wymaga ffmpeg), a pliki trafią do `apps/tv/src/sound/files`. Kiedy co gra, opisują `scene.ts` (muzyka i światła) i `cues.ts` (efekty) w `apps/tv/src/show`, a kwestie Pani Kuli są w `lines.ts`. Dźwięki telefonu powstają na bieżąco w `apps/controller/src/feel.ts`.
+
+**Krótszy mecz na próbę:** `SETS=1 node uruchom.mjs` skraca mecz do jednego seta, a `ONLY=riff` zostawia jedno wyzwanie (`quiz`, `order`, `riff`, `lights`).
+
 **Sesja gracza** opiera się na tajnym tokenie, który telefon tworzy i zapisuje u siebie. Ten sam token w tym samym pokoju to zawsze ten sam gracz, dlatego powtórzone dołączenie niczego nie psuje, a po przerwie gracz wraca na swoje miejsce. W lobby miejsce czeka 2 minuty, w trakcie meczu do końca. Pokoje są w pamięci serwera, więc jego restart je kasuje.
 
 **Przed publicznym hostingiem** trzeba ustawić `PUBLIC_URL` i dodać limit prób zgadywania kodów pokoi.
 
-Ekran TV jest budowany dla Chromium 108, najstarszego silnika, z jakim sprzedawano tę serię telewizorów.
+Ekran TV jest budowany dla Chromium 120 lub nowszego. Zmierzony telewizor (LG G4 z webOS 26) ma 132.

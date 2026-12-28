@@ -13,7 +13,7 @@ import {
 } from '@krol/protocol';
 import { Server, type Socket } from 'socket.io';
 import type { z } from 'zod';
-import { RoomStore, type Room } from './rooms.ts';
+import { RoomStore, type Room, type MatchRules } from './rooms.ts';
 
 /** What a connection is, once it has introduced itself. */
 type Session = { role: 'tv'; room: Room } | { role: 'player'; room: Room; playerId: PlayerId };
@@ -26,10 +26,12 @@ export interface GameServerOptions {
   /** Address for the QR code, given the address the TV itself used. */
   joinUrl: (code: string, tvOrigin: string | undefined) => string;
   now?: () => number;
+  /** Changes to the usual match, for tests. */
+  rules?: MatchRules;
 }
 
-export function createGameServer(http: HttpServer, { joinUrl, now = Date.now }: GameServerOptions) {
-  const store = new RoomStore();
+export function createGameServer(http: HttpServer, { joinUrl, now = Date.now, rules }: GameServerOptions) {
+  const store = new RoomStore(rules);
   const io = new Server<ClientToServerEvents, ServerToClientEvents, object, { session?: Session }>(http, {
     // A phone that locks its screen just goes silent, so check often enough for the TV to show it.
     pingInterval: 5_000,
@@ -158,7 +160,7 @@ export function createGameServer(http: HttpServer, { joinUrl, now = Date.now }: 
     );
 
     socket.on('player:update', play(schemas.playerUpdate, (playerId, changes) => ({ type: 'update', playerId, changes })));
-    socket.on('match:vote', play(schemas.matchVote, (playerId, msg) => ({ type: 'vote', playerId, ...msg })));
+    socket.on('match:choose', play(schemas.matchChoose, (playerId, msg) => ({ type: 'choose', playerId, ...msg })));
     socket.on(
       'match:act',
       play(schemas.matchAct, (playerId, { set, action }) => ({ type: 'act', playerId, set, input: action })),
