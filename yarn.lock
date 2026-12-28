@@ -300,6 +300,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@krol/controller@workspace:apps/controller"
   dependencies:
+    "@krol/game-engine": "workspace:*"
     "@krol/protocol": "workspace:*"
     "@krol/ui": "workspace:*"
     "@types/react": "npm:^19.3.4"
@@ -317,6 +318,7 @@ __metadata:
   resolution: "@krol/game-engine@workspace:libs/game-engine"
   dependencies:
     "@krol/protocol": "workspace:*"
+    "@krol/questions": "workspace:*"
   languageName: unknown
   linkType: soft
 
@@ -325,6 +327,12 @@ __metadata:
   resolution: "@krol/protocol@workspace:libs/protocol"
   dependencies:
     zod: "npm:^4.6.7"
+  languageName: unknown
+  linkType: soft
+
+"@krol/questions@workspace:*, @krol/questions@workspace:libs/questions":
+  version: 0.0.0-use.local
+  resolution: "@krol/questions@workspace:libs/questions"
   languageName: unknown
   linkType: soft
 
@@ -347,6 +355,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@krol/tv@workspace:apps/tv"
   dependencies:
+    "@krol/game-engine": "workspace:*"
     "@krol/protocol": "workspace:*"
     "@krol/ui": "workspace:*"
     "@types/qrcode": "npm:^1.5.6"

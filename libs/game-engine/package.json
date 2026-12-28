@@ -9,6 +9,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@krol/protocol": "workspace:*"
+    "@krol/protocol": "workspace:*",
+    "@krol/questions": "workspace:*"
   }
 }

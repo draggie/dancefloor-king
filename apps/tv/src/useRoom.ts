@@ -4,6 +4,7 @@ import {
   type ServerToClientEvents,
   type TvOpened,
 } from '@krol/protocol';
+import { resetClock, syncClock } from '@krol/ui';
 import { useEffect, useState } from 'react';
 import { io, type Socket } from 'socket.io-client';
 
@@ -34,11 +35,13 @@ export function useRoom() {
 
     const open = () => {
       clearTimeout(retry);
+      resetClock();
       socket.timeout(ACK_MS).emit('tv:open', { token: tvToken() }, (error, result) => {
         if (error || !result.ok) {
           retry = setTimeout(() => socket.connected && open(), RETRY_MS);
           return;
         }
+        syncClock(result.room.now);
         setOpened(result);
         setOnline(true);
       });
@@ -54,7 +57,10 @@ export function useRoom() {
 
     socket.on('connect', open);
     socket.on('disconnect', () => setOnline(false));
-    socket.on('room:state', (room) => setOpened((current) => current && { ...current, room }));
+    socket.on('room:state', (room) => {
+      syncClock(room.now);
+      setOpened((current) => current && { ...current, room });
+    });
     document.addEventListener('visibilitychange', onVisible);
     socket.connect();
 

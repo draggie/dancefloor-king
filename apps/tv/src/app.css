@@ -230,15 +230,3 @@
   align-items: center;
   justify-content: flex-end;
 }
-
-.match {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  justify-items: center;
-  gap: 4rem;
-  height: 100%;
-}
-
-.match .floor {
-  width: 124rem;
-}

@@ -25,31 +25,31 @@ export class Room {
     this.emptySince = now;
   }
 
-  get view(): RoomView {
-    return viewRoom(this.state);
+  view(viewer: PlayerId | null, now: number): RoomView {
+    return viewRoom(this.state, viewer, now);
   }
 
-  apply(event: RoomEvent): ErrorCode | null {
-    const result = reduceRoom(this.state, event);
+  apply(event: RoomEvent, now: number): ErrorCode | null {
+    const result = reduceRoom(this.state, event, { now, random: Math.random });
     if (!result.ok) return result.error;
     this.state = result.state;
     return null;
   }
 
-  join(token: string, nickname: string): { playerId: PlayerId } | { error: ErrorCode } {
+  join(token: string, nickname: string, now: number): { playerId: PlayerId } | { error: ErrorCode } {
     const playerId = this.playersByToken.get(token) ?? randomUUID();
-    const error = this.apply({ type: 'join', playerId, nickname });
+    const error = this.apply({ type: 'join', playerId, nickname }, now);
     if (error) return { error };
     this.playersByToken.set(token, playerId);
     return { playerId };
   }
 
   /** Makes a connection the player's only one. Returns the connection it replaces. */
-  connect(playerId: PlayerId, connection: string): string | undefined {
+  connect(playerId: PlayerId, connection: string, now: number): string | undefined {
     const previous = this.connections.get(playerId);
     this.connections.set(playerId, connection);
     this.offlineSince.delete(playerId);
-    this.apply({ type: 'connection', playerId, connected: true });
+    this.apply({ type: 'connection', playerId, connected: true }, now);
     return previous === connection ? undefined : previous;
   }
 
@@ -58,17 +58,17 @@ export class Room {
     if (this.connections.get(playerId) !== connection) return false;
     this.connections.delete(playerId);
     this.offlineSince.set(playerId, now);
-    this.apply({ type: 'connection', playerId, connected: false });
+    this.apply({ type: 'connection', playerId, connected: false }, now);
     this.touch(now);
     return true;
   }
 
-  leave(playerId: PlayerId, now: number): void {
-    this.apply({ type: 'leave', playerId });
+  leave(playerId: PlayerId, now: number, emptySince = now): void {
+    this.apply({ type: 'leave', playerId }, now);
     this.connections.delete(playerId);
     this.offlineSince.delete(playerId);
     for (const [token, id] of this.playersByToken) if (id === playerId) this.playersByToken.delete(token);
-    this.touch(now);
+    this.touch(emptySince);
   }
 
   /** Records when the last connection went away. */
@@ -78,9 +78,9 @@ export class Room {
 
   /** Frees lobby places held by players who stayed away. Returns whether the room changed. */
   sweep(now: number): boolean {
-    if (this.state.phase !== 'lobby') return false;
+    if (this.state.match) return false;
     const gone = [...this.offlineSince].filter(([, since]) => now - since >= LOBBY_GRACE_MS);
-    for (const [playerId] of gone) this.leave(playerId, this.emptySince);
+    for (const [playerId] of gone) this.leave(playerId, now, this.emptySince);
     return gone.length > 0;
   }
 

@@ -35,6 +35,9 @@ export const schemas = {
     color: z.enum(COLORS).optional(),
     ready: z.boolean().optional(),
   }),
+  /** `set` ties a message to the part of the match it was meant for, so one that arrives late is dropped. */
+  matchVote: z.object({ set: z.number().int(), option: z.number().int() }),
+  matchAct: z.object({ set: z.number().int(), action: z.unknown() }),
 };
 
 export type PlayerUpdate = z.infer<typeof schemas.playerUpdate>;
@@ -51,7 +54,37 @@ export interface PlayerView {
 export type Phase = 'lobby' | 'match';
 export type StartBlocker = 'too_few_players' | 'not_ready';
 
-/** Everything a screen may show. Contains no secrets, so the same view goes to the TV and to every phone. */
+export interface VoteOption {
+  challengeId: string;
+  title: string;
+  category: string | null;
+}
+
+/** All times are on the server's clock; see `RoomView.now`. */
+export type StageView =
+  | { type: 'vote'; options: VoteOption[]; votes: Record<PlayerId, number>; endsAt: number }
+  | ({ type: 'intro'; howTo: string; endsAt: number } & VoteOption)
+  /** `view` belongs to the challenge; its screen, registered under the same id, knows the shape. */
+  | ({ type: 'challenge'; view: unknown } & VoteOption)
+  | {
+      type: 'tiles';
+      results: { playerId: PlayerId; place: number; solved: number; tiles: number }[];
+      /** Indexes of tiles that changed hands. */
+      changed: number[];
+      endsAt: number;
+    }
+  | { type: 'final'; ranking: { playerId: PlayerId; place: number; tiles: number }[] };
+
+export interface MatchView {
+  set: number;
+  sets: number;
+  /** Row by row; null is a free tile. */
+  floor: (PlayerId | null)[];
+  columns: number;
+  stage: StageView;
+}
+
+/** What one screen may show. The TV and each phone get their own version, without anything they should not know. */
 export interface RoomView {
   code: string;
   phase: Phase;
@@ -59,6 +92,9 @@ export interface RoomView {
   /** The player whose phone can start the match. */
   captainId: PlayerId | null;
   startBlocker: StartBlocker | null;
+  match: MatchView | null;
+  /** Server time when this was sent, ms. */
+  now: number;
 }
 
 export type ErrorCode =
@@ -95,7 +131,9 @@ export interface ClientToServerEvents {
   'player:leave': (ack: Ack) => void;
   'match:start': (ack: Ack) => void;
   'match:end': (ack: Ack) => void;
-  /** Server time in ms. Used for connection checks now and for timing taps in rhythm challenges later. */
+  'match:vote': (msg: { set: number; option: number }, ack: Ack) => void;
+  'match:act': (msg: { set: number; action: unknown }, ack: Ack) => void;
+  /** Server time in ms. Used for connection checks. */
   clock: (ack: (now: number) => void) => void;
 }
 

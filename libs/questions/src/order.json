@@ -1,0 +1,26 @@
+{
+  "swiat": [
+    { "text": "Kraje od najmniejszej do największej liczby mieszkańców", "items": [["Islandia", "0,4 mln"], ["Polska", "ok. 37 mln"], ["Niemcy", "ok. 84 mln"], ["Indie", "ponad 1,4 mld"]] },
+    { "text": "Miasta od północy na południe", "items": [["Gdańsk", "54,4°N"], ["Toruń", "53,0°N"], ["Warszawa", "52,2°N"], ["Kraków", "50,1°N"]] },
+    { "text": "Szczyty od najniższego do najwyższego", "items": [["Śnieżka", "1603 m"], ["Rysy", "2499 m"], ["Mont Blanc", "ok. 4806 m"], ["Mount Everest", "ok. 8849 m"]] },
+    { "text": "Rzeki od najkrótszej do najdłuższej", "items": [["Wisła", "ok. 1050 km"], ["Ren", "ok. 1230 km"], ["Dunaj", "ok. 2850 km"], ["Nil", "ok. 6650 km"]] }
+  ],
+  "historia": [
+    { "text": "Z dziejów Polski, od najdawniejszego", "items": [["Chrzest Polski", "966"], ["Bitwa pod Grunwaldem", "1410"], ["Konstytucja 3 maja", "1791"], ["Odzyskanie niepodległości", "1918"]] },
+    { "text": "Wynalazki od najstarszego", "items": [["Druk Gutenberga", "ok. 1450"], ["Telefon Bella", "1876"], ["Samolot braci Wright", "1903"], ["Strony WWW", "1989"]] },
+    { "text": "Wydarzenia od najdawniejszego", "items": [["Kolumb dopływa do Ameryki", "1492"], ["Wybuch rewolucji francuskiej", "1789"], ["Zatonięcie Titanica", "1912"], ["Człowiek na Księżycu", "1969"]] },
+    { "text": "Władcy Polski od najdawniejszego", "items": [["Mieszko I", "X wiek"], ["Kazimierz Wielki", "XIV wiek"], ["Zygmunt Stary", "XVI wiek"], ["Stanisław August Poniatowski", "XVIII wiek"]] }
+  ],
+  "przyroda": [
+    { "text": "Planety od najbliższej Słońcu", "items": [["Merkury", "1. od Słońca"], ["Ziemia", "3. od Słońca"], ["Mars", "4. od Słońca"], ["Saturn", "6. od Słońca"]] },
+    { "text": "Zwierzęta od najlżejszego", "items": [["Mrówka", "kilka mg"], ["Kot domowy", "ok. 4 kg"], ["Lew", "ok. 190 kg"], ["Słoń afrykański", "ok. 6 t"]] },
+    { "text": "Zwierzęta od najkrótszej ciąży", "items": [["Chomik", "ok. 2 tygodni"], ["Kot", "ok. 2 miesięcy"], ["Koń", "ok. 11 miesięcy"], ["Słoń", "ok. 22 miesięcy"]] },
+    { "text": "Od najwolniejszego do najszybszego", "items": [["Ślimak", "poniżej 1 km/h"], ["Żółw lądowy", "ok. 1 km/h"], ["Koń", "ok. 70 km/h"], ["Gepard", "ok. 100 km/h"]] }
+  ],
+  "kultura": [
+    { "text": "Instrumenty od najmniejszego", "items": [["Skrzypce", "ok. 60 cm"], ["Altówka", "ok. 67 cm"], ["Wiolonczela", "ok. 1,2 m"], ["Kontrabas", "ok. 1,8 m"]] },
+    { "text": "Kompozytorzy od najwcześniej urodzonego", "items": [["Antonio Vivaldi", "1678"], ["Wolfgang Amadeus Mozart", "1756"], ["Fryderyk Chopin", "1810"], ["Krzysztof Penderecki", "1933"]] },
+    { "text": "Książki od najstarszej", "items": [["„Pan Tadeusz”", "1834"], ["„Quo vadis”", "1896"], ["„Solaris”", "1961"], ["„Harry Potter i Kamień Filozoficzny”", "1997"]] },
+    { "text": "Na czym słuchano muzyki, od najdawniejszego", "items": [["Fonograf Edisona", "1877"], ["Winylowa płyta LP", "1948"], ["Kaseta magnetofonowa", "1963"], ["Płyta CD", "1982"]] }
+  ]
+}

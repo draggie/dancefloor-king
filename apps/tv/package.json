@@ -9,6 +9,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@krol/game-engine": "workspace:*",
     "@krol/protocol": "workspace:*",
     "@krol/ui": "workspace:*",
     "pixi.js": "^8.24.0",

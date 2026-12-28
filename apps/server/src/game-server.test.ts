@@ -135,9 +135,9 @@ it('starts a match and returns to the lobby', async () => {
 describe('cleanup', () => {
   it('frees a lobby place after the grace period, not before', () => {
     const room = new RoomStore().open(createToken(), 0)!;
-    const joined = room.join('token', 'Ola');
+    const joined = room.join('token', 'Ola', 0);
     if ('error' in joined) throw new Error(joined.error);
-    room.connect(joined.playerId, 'socket');
+    room.connect(joined.playerId, 'socket', 0);
     room.disconnect(joined.playerId, 'socket', 1000);
     expect(room.sweep(1000 + LOBBY_GRACE_MS - 1)).toBe(false);
     expect(room.sweep(1000 + LOBBY_GRACE_MS)).toBe(true);

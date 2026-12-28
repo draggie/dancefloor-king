@@ -1,0 +1,451 @@
+.match {
+  display: grid;
+  grid-template-rows: 11rem 1fr;
+  height: 100%;
+}
+
+.match > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.match > header h1 {
+  color: var(--amber);
+  font: 400 4rem/1.2 var(--display);
+}
+
+.countdown {
+  display: grid;
+  place-items: center;
+  min-width: 12rem;
+  height: 9rem;
+  border-radius: 1.6rem;
+  background: var(--booth-high);
+  font: 400 5.4rem/1 var(--display);
+}
+
+.countdown[data-hurry] {
+  background: var(--red);
+  color: var(--ink);
+}
+
+.match-body {
+  min-height: 0;
+}
+
+.badge {
+  display: block;
+  width: 7.2rem;
+  height: 7.2rem;
+  overflow: hidden;
+  border-radius: 1.2rem;
+}
+
+.badge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.badge[data-dim] {
+  opacity: 0.28;
+}
+
+.voters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.voters .badge {
+  animation: light-up 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.crowd {
+  display: flex;
+  justify-content: center;
+  gap: 2.4rem;
+}
+
+.crowd li {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  width: 17rem;
+  font-size: 2.2rem;
+  white-space: nowrap;
+}
+
+/* Vote */
+.vote {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 5rem;
+  height: 100%;
+}
+
+.vote .host {
+  justify-content: center;
+  margin-top: -16.4rem;
+}
+
+.vote ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+
+.vote li {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 1.4rem;
+  padding: 4.4rem 4rem;
+  border-radius: 2.4rem;
+  background: var(--booth-high);
+}
+
+.vote h2 {
+  font: 400 5rem/1.1 var(--display);
+}
+
+.vote li > p {
+  color: var(--amber);
+  font-size: 3.8rem;
+  font-weight: 600;
+}
+
+.vote .voters {
+  align-content: flex-end;
+}
+
+.vote .badge {
+  width: 11rem;
+  height: 11rem;
+}
+
+/* Intro */
+.intro {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3rem;
+  height: 86%;
+  text-align: center;
+}
+
+.intro h2 {
+  color: var(--amber);
+  font: 400 13rem/1 var(--display);
+  animation: light-up 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.intro-category {
+  font-size: 5.6rem;
+  font-weight: 700;
+}
+
+.intro > p:last-child {
+  max-width: 120rem;
+  font-size: 4rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* Quiz and order */
+.quiz {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 3rem;
+  height: 100%;
+}
+
+.round {
+  color: var(--smoke);
+  font-size: 3rem;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  gap: 6rem;
+}
+
+.question h2 {
+  font-size: 6.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.flag {
+  flex: none;
+  display: flex;
+  width: 40rem;
+  height: 25rem;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.flag[data-stripes='rows'] {
+  flex-direction: column;
+}
+
+.flag span {
+  flex: 1;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.answers li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem 3rem;
+  min-height: 17rem;
+  padding: 2rem 3rem;
+  border-radius: 2rem;
+  background: var(--booth-high);
+}
+
+.letter {
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 1.4rem;
+  background: var(--amber);
+  color: var(--ink);
+  font: 400 4.6rem/1 var(--display);
+}
+
+.answer-text {
+  font-size: 4.2rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.answers .voters {
+  grid-column: 2;
+  min-height: 4.4rem;
+}
+
+.answers .badge {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 0.8rem;
+}
+
+.answers [data-result='right'] {
+  background: var(--light);
+  color: var(--ink);
+}
+
+.answers [data-result='wrong'] {
+  opacity: 0.45;
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.items li {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.6rem;
+  height: 32rem;
+  padding: 2rem;
+  border-radius: 2rem;
+  background: var(--booth-high);
+  font-size: 3.2rem;
+  text-align: center;
+}
+
+.items strong {
+  font-size: 3.8rem;
+  line-height: 1.2;
+}
+
+.items [data-solved] {
+  background: var(--light);
+  color: var(--ink);
+  animation: light-up 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+
+/* Lights */
+.race {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  height: 100%;
+}
+
+.race li {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  width: 19rem;
+  text-align: center;
+}
+
+.race strong {
+  font: 400 6rem/1.4 var(--display);
+}
+
+.race-track {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  background: var(--booth);
+}
+
+/* The runner needs headroom above a full bar. */
+.race-bar,
+.race-runner {
+  position: absolute;
+  inset: 17rem 0 0;
+  transition: transform 0.25s ease-out;
+}
+
+.race-runner svg {
+  position: absolute;
+  bottom: 0;
+  left: 1rem;
+  width: 17rem;
+}
+
+/* Floor */
+.dance-floor {
+  display: grid;
+  gap: 1rem;
+  align-self: center;
+}
+
+.dance-floor > div {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  background: var(--booth-high);
+}
+
+.dance-floor svg {
+  width: 88%;
+  align-self: end;
+}
+
+.dance-floor [data-changed] {
+  animation: light-up 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+
+.tiles-won {
+  display: grid;
+  grid-template-columns: 104rem 1fr;
+  gap: 8rem;
+  height: 100%;
+}
+
+.ranking {
+  display: grid;
+  align-content: center;
+  gap: 1.6rem;
+}
+
+.ranking li {
+  display: grid;
+  grid-template-columns: 5rem auto 1fr auto;
+  align-items: center;
+  gap: 1.8rem;
+  font-size: 3rem;
+}
+
+.ranking .place {
+  font: 400 3.4rem/1 var(--display);
+}
+
+.ranking .gain {
+  color: var(--amber);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tiles-won .ranking li {
+  grid-template-columns: 5rem auto 1fr;
+  row-gap: 0;
+}
+
+.tiles-won .ranking .badge {
+  grid-row: span 2;
+}
+
+.tiles-won .ranking .place {
+  grid-row: span 2;
+}
+
+.tiles-won .ranking .gain {
+  grid-column: 3;
+  font-size: 2.6rem;
+}
+
+/* Final */
+.final {
+  display: grid;
+  grid-template-columns: 1fr 76rem;
+  gap: 10rem;
+  height: 100%;
+}
+
+.final section {
+  display: grid;
+  align-content: center;
+  gap: 2.4rem;
+}
+
+.final section:first-child {
+  justify-items: center;
+  font-size: 4rem;
+  text-align: center;
+}
+
+.final section:last-child {
+  gap: 5rem;
+}
+
+.final .button {
+  justify-self: end;
+}
+
+.final h2 {
+  color: var(--amber);
+  font: 400 8rem/1.1 var(--display);
+  text-wrap: balance;
+}
+
+.winners {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.winners > div {
+  width: 34rem;
+  height: 34rem;
+  overflow: hidden;
+  border-radius: 3rem;
+  animation: light-up 0.6s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.winners > div:not(:only-child) {
+  width: 22rem;
+  height: 22rem;
+}

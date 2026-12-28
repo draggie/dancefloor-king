@@ -1,10 +1,12 @@
 import { MAX_PLAYERS } from '@krol/protocol';
 import { describe, expect, it } from 'vitest';
+import type { Env } from './match.ts';
 import { createRoom, reduceRoom, startBlocker, type RoomEvent, type RoomState } from './room.ts';
 
+const env: Env = { now: 0, random: () => 0 };
 const play = (state: RoomState, ...events: RoomEvent[]): RoomState =>
   events.reduce((s, e) => {
-    const t = reduceRoom(s, e);
+    const t = reduceRoom(s, e, env);
     if (!t.ok) throw new Error(t.error);
     return t.state;
   }, state);
@@ -12,7 +14,7 @@ const join = (id: string): RoomEvent => ({ type: 'join', playerId: id, nickname:
 const ready = (id: string): RoomEvent => ({ type: 'update', playerId: id, changes: { ready: true } });
 const connection = (id: string, connected: boolean): RoomEvent => ({ type: 'connection', playerId: id, connected });
 const error = (state: RoomState, event: RoomEvent) => {
-  const t = reduceRoom(state, event);
+  const t = reduceRoom(state, event, env);
   return t.ok ? null : t.error;
 };
 const two = play(createRoom('BCDF'), join('a'), join('b'));
@@ -53,13 +55,13 @@ describe('starting', () => {
 
   it('does not wait for a disconnected player', () => {
     const room = play(two, join('c'), ready('a'), ready('b'), connection('c', false));
-    expect(play(room, { type: 'start', by: { type: 'tv' } }).phase).toBe('match');
+    expect(play(room, { type: 'start', by: { type: 'tv' } }).match).not.toBeNull();
   });
 
   it('is allowed for the captain and the TV only', () => {
     const room = play(two, ready('a'), ready('b'));
     expect(error(room, { type: 'start', by: { type: 'player', id: 'b' } })).toBe('not_captain');
-    expect(play(room, { type: 'start', by: { type: 'player', id: 'a' } }).phase).toBe('match');
+    expect(play(room, { type: 'start', by: { type: 'player', id: 'a' } }).match).not.toBeNull();
   });
 
   it('closes the room to newcomers but keeps players who drop out', () => {

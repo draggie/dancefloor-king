@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/main.ts",
-    "build": "esbuild src/main.ts --bundle --platform=node --target=node22 --format=esm --packages=external --alias:@krol/protocol=../../libs/protocol/src/index.ts --alias:@krol/game-engine=../../libs/game-engine/src/index.ts --outfile=dist/main.js",
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node22 --format=esm --packages=external --alias:@krol/protocol=../../libs/protocol/src/index.ts --alias:@krol/questions=../../libs/questions/src/index.ts --alias:@krol/game-engine=../../libs/game-engine/src/index.ts --outfile=dist/main.js",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run"
   },

@@ -2,7 +2,7 @@
 
 Imprezowa gra na telewizor LG. Telewizor pokazuje parkiet, telefony są kontrolerami. Gra 2–8 osób.
 
-Działa lobby: pokój z kodem QR, wybór pseudonimu, postaci i koloru, powrót po zerwanym połączeniu. Wyzwania, pojedynki i finał są w następnych etapach.
+Działa lobby i mecz z trzech setów: głosowanie, wyzwanie (Szybki quiz, Po kolei albo Łap światła), zdobywanie płytek i wynik. Gra jest na razie bez dźwięku. Pojedynki, przeszkadzajki, wyzwania muzyczne i finał na wieży są w następnych etapach.
 
 ## Uruchomienie
 
@@ -49,7 +49,7 @@ Monorepo Nx i Yarn 4. Yarn jest w repozytorium: `node .yarn/releases/yarn-4.19.0
 | --- | --- |
 | `yarn dev` | serwer (3000), ekran TV (5173/tv/) i telefon (5174) z odświeżaniem po zmianach |
 | `yarn typecheck`, `yarn test` | typy i testy |
-| `yarn build && yarn e2e` | cały przebieg w Chrome: TV i dziewięć telefonów |
+| `yarn build && yarn e2e` | lobby i pełny mecz w Chrome, około 2 minut; zrzuty ekranu w `e2e/zrzuty` |
 
 | Folder | Zawartość |
 | --- | --- |
@@ -58,9 +58,12 @@ Monorepo Nx i Yarn 4. Yarn jest w repozytorium: `node .yarn/releases/yarn-4.19.0
 | `apps/controller` | strona na telefon |
 | `libs/protocol` | wiadomości między ekranami a serwerem i ich walidacja |
 | `libs/game-engine` | zasady gry jako czyste funkcje |
+| `libs/questions` | pytania w plikach JSON |
 | `libs/ui` | postacie, kolory, czcionki |
 
-**Nowe wyzwanie** to moduł zgodny z `ChallengeModule` w `libs/game-engine/src/challenge.ts` oraz jego ekrany w `apps/tv` i `apps/controller`. Na końcu oddaje kolejność graczy i nic więcej, więc parkiet, pojedynki i finał nie znają jego wnętrza.
+**Nowe pytania** dopisuje się w `libs/questions/src/quiz.json` i `order.json`. W quizie pierwsza odpowiedź jest poprawna, a w „Po kolei” elementy stoją we właściwej kolejności; gra sama je miesza.
+
+**Nowe wyzwanie** to moduł zgodny z `ChallengeModule` (`libs/game-engine/src/challenge.ts`) dopisany w `challenges/index.ts` oraz jego dwa ekrany dopisane w plikach `match/screens.ts` aplikacji `tv` i `controller`. Na końcu oddaje kolejność graczy i nic więcej, więc parkiet, pojedynki i finał nie znają jego wnętrza.
 
 **Sesja gracza** opiera się na tajnym tokenie, który telefon tworzy i zapisuje u siebie. Ten sam token w tym samym pokoju to zawsze ten sam gracz, dlatego powtórzone dołączenie niczego nie psuje, a po przerwie gracz wraca na swoje miejsce. W lobby miejsce czeka 2 minuty, w trakcie meczu do końca. Pokoje są w pamięci serwera, więc jego restart je kasuje.
 

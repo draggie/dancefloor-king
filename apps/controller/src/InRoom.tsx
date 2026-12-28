@@ -1,5 +1,6 @@
 import { CHARACTERS, COLORS, type PlayerView, type RoomView } from '@krol/protocol';
 import { Character, CHARACTER_NAMES, COLOR_NAMES, INSTRUMENT_NAMES, colorVar } from '@krol/ui';
+import { Match } from './match/Match.tsx';
 import type { Game } from './useGame.ts';
 
 interface Props {
@@ -112,29 +113,12 @@ function Waiting({ game, room, me, message }: Props) {
   );
 }
 
-function InMatch({ game, room, me, message }: Props) {
-  return (
-    <>
-      <p className="status">Patrz na telewizor!</p>
-      <footer>
-        <p className="message" role="alert">
-          {message}
-        </p>
-        {room.captainId === me.id && (
-          <button type="button" className="quiet" onClick={game.end}>
-            Zakończ i wróć do lobby
-          </button>
-        )}
-      </footer>
-    </>
-  );
-}
-
 export function InRoom(props: Props) {
   const { room, me } = props;
-  const Screen = room.phase === 'match' ? InMatch : me.ready ? Waiting : PickLook;
+  if (room.match) return <Match {...props} match={room.match} />;
+  const Screen = me.ready ? Waiting : PickLook;
   return (
-    <div className="room" data-big={room.phase === 'match' || me.ready || undefined}>
+    <div className="room" data-big={me.ready || undefined}>
       <Me me={me} />
       <Screen {...props} />
     </div>

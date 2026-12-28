@@ -9,6 +9,7 @@ import {
   type RoomView,
   type ServerToClientEvents,
 } from '@krol/protocol';
+import { resetClock, syncClock } from '@krol/ui';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { io, type Socket } from 'socket.io-client';
 import { codeFromLink, loadSession, saveSession } from './session.ts';
@@ -40,6 +41,7 @@ export function useGame() {
     const url = new URL(location.href);
     url.searchParams.set('k', joined.room.code);
     history.replaceState(null, '', url);
+    syncClock(joined.room.now);
     setRoom(joined.room);
     setPlayerId(joined.playerId);
     setFailure(null);
@@ -51,6 +53,7 @@ export function useGame() {
 
     const resume = () => {
       clearTimeout(retry);
+      resetClock();
       const { code, token } = session.current;
       // A freshly scanned code wins over the room this phone was in before.
       if (!code || (linkedCode && linkedCode !== code)) {
@@ -81,7 +84,10 @@ export function useGame() {
 
     socket.on('connect', resume);
     socket.on('disconnect', () => setOnline(false));
-    socket.on('room:state', setRoom);
+    socket.on('room:state', (next) => {
+      syncClock(next.now);
+      setRoom(next);
+    });
     socket.on('session:replaced', () => setStage('replaced'));
     document.addEventListener('visibilitychange', onVisible);
     socket.connect();
@@ -132,6 +138,8 @@ export function useGame() {
         }),
       ),
     start: () => socket.timeout(ACK_MS).emit('match:start', answer()),
+    vote: (set: number, option: number) => socket.timeout(ACK_MS).emit('match:vote', { set, option }, answer()),
+    act: (set: number, action: unknown) => socket.timeout(ACK_MS).emit('match:act', { set, action }, answer()),
     end: () => socket.timeout(ACK_MS).emit('match:end', answer()),
     takeOver: () => {
       setStage('connecting');
